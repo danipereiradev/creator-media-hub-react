@@ -1,6 +1,6 @@
 import type { Assignment, Creator, Niche, Objective, Plan, ScoreResult } from "@/types";
 
-/** Pesos por objetivo. Cada fila suma 1. */
+/** Weights per objective. Each row sums to 1. */
 export const WEIGHTS: Record<Objective, { alcance: number; interaccion: number; encaje: number; precio: number }> = {
   alcance: { alcance: 0.4, interaccion: 0.2, encaje: 0.25, precio: 0.15 },
   conversiones: { alcance: 0.1, interaccion: 0.35, encaje: 0.3, precio: 0.25 },
@@ -8,22 +8,22 @@ export const WEIGHTS: Record<Objective, { alcance: number; interaccion: number; 
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
-/** Resta por seguridad de marca. */
-export const SAFETY_PENALTY = { alta: 0, media: 0.05, baja: 0.25 } as const;
+/** Brand safety deduction. */
+export const SAFETY_PENALTY = { high: 0, medium: 0.05, low: 0.25 } as const;
 
-/** Un creador no puede llevarse más de esta parte del presupuesto libre al armar un plan. */
+/** When building a plan, no creator may take more than this share of the free budget. */
 export const MAX_SHARE_OF_FREE_BUDGET = 0.45;
 export const MAX_PICKS = 4;
 
 /**
- * Puntuación explicable de un creador para un objetivo y un nicho. Función pura: no toca estado.
- * `maxFollowers` es el mayor número de seguidores del catálogo y escala el alcance en logaritmo.
+ * Explainable score of a creator for an objective and a niche. Pure function: no state.
+ * `maxFollowers` is the largest follower count in the catalog and scales reach logarithmically.
  */
 export function scoreCreator(creator: Creator, objective: Objective, campaignNiche: Niche, maxFollowers: number): ScoreResult {
   const alcance = clamp01(Math.log10(creator.followers) / Math.log10(maxFollowers));
   const interaccion = clamp01(creator.engagement / 7.5);
   const encaje = clamp01((creator.niche === campaignNiche ? 0.75 : 0.25) + (creator.spainShare / 100) * 0.25);
-  // interacciones totales por euro de tarifa, normalizadas
+  // total interactions per euro of fee, normalized
   const precio = clamp01((creator.engagement * creator.followers) / 100 / creator.fee / 9);
 
   const w = WEIGHTS[objective];
@@ -41,7 +41,7 @@ export interface PlanInput {
   spent: number;
 }
 
-/** Propone creadores por puntuación, sin pasar del presupuesto y repartiendo el gasto. */
+/** Proposes creators by score, staying within budget and spreading the spend. */
 export function buildPlan({ creators, alreadyAssigned, objective, campaignNiche, budget, spent }: PlanInput): Plan {
   const maxFollowers = Math.max(...creators.map((c) => c.followers));
   const taken = new Set(alreadyAssigned.map((a) => a.creatorId));
@@ -60,7 +60,7 @@ export function buildPlan({ creators, alreadyAssigned, objective, campaignNiche,
       left -= r.creator.fee;
     }
   }
-  // Si el tope dejó el plan vacío, elige el mejor que quepa.
+  // If the cap left the plan empty, pick the best one that fits.
   if (picks.length === 0) {
     const fallback = ranked.find((r) => r.creator.fee <= left);
     if (fallback) {
