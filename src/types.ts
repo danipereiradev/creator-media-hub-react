@@ -1,6 +1,6 @@
 export type PlatformId = "yt" | "tt" | "ig" | "x";
-export type Niche = "IA y desarrollo" | "Productividad" | "Fintech" | "Gaming" | "Emprendimiento";
-export type BrandSafety = "alta" | "media" | "baja";
+export type Niche = "AI & development" | "Productivity" | "Fintech" | "Gaming" | "Entrepreneurship";
+export type BrandSafety = "high" | "medium" | "low";
 export type Objective = "alcance" | "conversiones";
 export type AssignmentStatus = "prop" | "ok" | "pub";
 
@@ -11,9 +11,9 @@ export interface Creator {
   platform: PlatformId;
   niche: Niche;
   followers: number;
-  engagement: number; // % de interacción
-  fee: number; // € por publicación
-  spainShare: number; // % de audiencia en España
+  engagement: number; // engagement rate, %
+  fee: number; // € per post
+  spainShare: number; // % of audience in Spain
   brandSafety: BrandSafety;
 }
 

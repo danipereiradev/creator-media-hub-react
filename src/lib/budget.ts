@@ -1,6 +1,6 @@
 import type { Assignment, Creator, PlatformId } from "@/types";
 
-/** Supuesto del prototipo: cada publicación llega al 20 % de la audiencia. */
+/** Prototype assumption: each post reaches 20% of the audience. */
 export const REACH_RATE = 0.2;
 
 export const assignmentCost = (a: Assignment, c: Creator) => c.fee * a.posts;
@@ -11,7 +11,7 @@ export interface CampaignTotals {
   spent: number;
   left: number;
   reach: number;
-  cpm: number; // € por mil de alcance estimado
+  cpm: number; // € per thousand of estimated reach
   byPlatform: Partial<Record<PlatformId, number>>;
   count: number;
 }

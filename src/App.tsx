@@ -6,9 +6,9 @@ import { PlannerView } from "./components/PlannerView";
 import { Badge } from "./components/ui/badge";
 
 const TABS = [
-  ["campanas", "Campañas"],
-  ["creadores", "Creadores"],
-  ["planificador", "Asistente de plan"],
+  ["campanas", "Campaigns"],
+  ["creadores", "Creators"],
+  ["planificador", "Plan assistant"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -23,9 +23,9 @@ export default function App() {
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-5 gap-y-2 px-4 pt-3">
           <div className="flex items-baseline gap-2.5">
             <h1 className="text-xl font-bold">Creator media hub</h1>
-            <Badge variant="warning" className="font-mono text-[11px]">prototipo · datos ficticios</Badge>
+            <Badge variant="warning" className="font-mono text-[11px]">prototype · fictional data</Badge>
           </div>
-          <nav className="ml-auto flex flex-wrap" role="tablist" aria-label="Secciones">
+          <nav className="ml-auto flex flex-wrap" role="tablist" aria-label="Sections">
             {TABS.map(([key, label]) => (
               <button
                 key={key}

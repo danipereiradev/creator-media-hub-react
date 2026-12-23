@@ -10,7 +10,7 @@ export const PlatformCell = ({ id }: { id: PlatformId }) => (
 );
 
 export const SafetyBadge = ({ level }: { level: BrandSafety }) => (
-  <Badge variant={level === "alta" ? "success" : level === "media" ? "warning" : "danger"}>{level}</Badge>
+  <Badge variant={level === "high" ? "success" : level === "medium" ? "warning" : "danger"}>{level}</Badge>
 );
 
 export const Kpi = ({ label, value, note, tone }: { label: string; value: string; note: string; tone?: "danger" }) => (
